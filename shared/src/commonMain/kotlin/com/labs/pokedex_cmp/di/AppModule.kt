@@ -21,6 +21,9 @@ import com.labs.pokedex_cmp.domain.usecase.pokemon.SearchPokemonUseCase
 import com.labs.pokedex_cmp.domain.util.AuthValidator
 import com.labs.pokedex_cmp.presentation.auth.login.LoginViewModel
 import com.labs.pokedex_cmp.presentation.auth.register.RegisterViewModel
+import com.labs.pokedex_cmp.presentation.main.detail.DetailViewModel
+import com.labs.pokedex_cmp.presentation.main.home.HomeViewModel
+import com.labs.pokedex_cmp.presentation.main.profil.ProfileViewModel
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
@@ -90,6 +93,9 @@ val viewModelModule = module {
     viewModelOf(::AppViewModel)
     viewModelOf(::LoginViewModel)
     viewModelOf(::RegisterViewModel)
+    viewModelOf(::HomeViewModel)
+    viewModelOf(::DetailViewModel)
+    viewModelOf(::ProfileViewModel)
 }
 
 fun initKoin(config: KoinAppDeclaration? = null) {
