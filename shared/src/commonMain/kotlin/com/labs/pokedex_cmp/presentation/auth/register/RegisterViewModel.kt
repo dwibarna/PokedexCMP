@@ -44,6 +44,10 @@ class RegisterViewModel(
                 it.copy(isPasswordVisible = !it.isPasswordVisible)
             }
 
+            RegisterEvent.ToggleConfirmPasswordVisibility -> _state.update {
+                it.copy(isConfirmPasswordVisible = !it.isConfirmPasswordVisible)
+            }
+
             RegisterEvent.ResetSuccess -> _state.update { it.copy(isSuccess = false) }
             RegisterEvent.Submit -> submitRegister()
         }
@@ -86,6 +90,7 @@ data class RegisterState(
     val password: String = "",
     val confirmPassword: String = "",
     val isPasswordVisible: Boolean = false,
+    val isConfirmPasswordVisible: Boolean = false,
     val isLoading: Boolean = false,
     val errorMessage: String? = null,
     val isSuccess: Boolean = false
@@ -98,6 +103,7 @@ sealed interface RegisterEvent {
     data class PasswordChanged(val value: String) : RegisterEvent
     data class ConfirmPasswordChanged(val value: String) : RegisterEvent
     data object TogglePasswordVisibility : RegisterEvent
+    data object ToggleConfirmPasswordVisibility : RegisterEvent
     data object Submit : RegisterEvent
     data object ResetSuccess : RegisterEvent
 }
