@@ -33,7 +33,9 @@ object PokemonMapper {
 
     fun detailResponseToDomain(response: PokemonDetailResponse): PokemonDetail =
         PokemonDetail(
+            id = response.id.toLong(),
             name = response.name,
+            imageUrl = getImagePokemon(response.id.toLong()),
             abilities = response.abilities.mapNotNull { slot ->
                 val ability = slot.ability?.name.orEmpty().trim()
                 if (ability.isEmpty())
@@ -58,8 +60,10 @@ object PokemonMapper {
                 )
             }
         return PokemonDetail(
+            id = entity.id,
             name = entity.name,
-            abilities = abilities
+            abilities = abilities,
+            imageUrl = getImagePokemon(entity.id)
         )
     }
 
@@ -80,6 +84,7 @@ object PokemonMapper {
         }.joinToString(",")
 
         return PokemonDetailEntity(
+            id = item.id.toLong(),
             name = item.name.trim().lowercase(),
             abilitiesJson = abilitiesText
         )

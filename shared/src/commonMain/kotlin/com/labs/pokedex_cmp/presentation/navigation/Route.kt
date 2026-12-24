@@ -11,4 +11,16 @@ sealed interface Route {
 
     @Serializable
     data object Register : Route
+
+    @Serializable
+    data object Main : Route
+
+    @Serializable
+    data object Home : Route
+
+    @Serializable
+    data object Profile : Route
+
+    @Serializable
+    data class PokemonDetail(val name: String) : Route
 }

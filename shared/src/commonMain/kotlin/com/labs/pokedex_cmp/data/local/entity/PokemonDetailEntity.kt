@@ -7,5 +7,6 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "pokemon_detail")
 data class PokemonDetailEntity(
     @PrimaryKey val name: String,
+    val id: Long = 0,
     @ColumnInfo("abilities_json") val abilitiesJson: String
 )

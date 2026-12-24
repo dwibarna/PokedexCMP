@@ -6,6 +6,8 @@ data class PokemonAbility(
 )
 
 data class PokemonDetail(
+    val id: Long = 0,
     val name: String,
-    val abilities: List<PokemonAbility>
+    val abilities: List<PokemonAbility>,
+    val imageUrl: String = ""
 )
