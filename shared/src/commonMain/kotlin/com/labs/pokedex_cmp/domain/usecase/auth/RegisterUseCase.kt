@@ -9,7 +9,7 @@ class RegisterUseCase(
     private val authRepository: AuthRepository,
     private val validator: AuthValidator
 ) {
-    suspend fun invoke(fullName: String, username: String, email: String, password: String, confirmPassword: String): AppResult<User> {
+    suspend operator fun invoke(fullName: String, username: String, email: String, password: String, confirmPassword: String): AppResult<User> {
         val validationError = validator.validateRegistration(
             fullName = fullName,
             username = username,

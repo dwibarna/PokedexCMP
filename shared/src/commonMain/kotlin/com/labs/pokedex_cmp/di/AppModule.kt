@@ -1,5 +1,6 @@
 package com.labs.pokedex_cmp.di
 
+import com.labs.pokedex_cmp.AppViewModel
 import com.labs.pokedex_cmp.data.local.database.AppDatabase
 import com.labs.pokedex_cmp.data.remote.network.PokemonService
 import com.labs.pokedex_cmp.data.remote.network.PokemonServiceImpl
@@ -18,6 +19,8 @@ import com.labs.pokedex_cmp.domain.usecase.pokemon.GetPokemonListUseCase
 import com.labs.pokedex_cmp.domain.usecase.pokemon.LoadPagePokemonUseCase
 import com.labs.pokedex_cmp.domain.usecase.pokemon.SearchPokemonUseCase
 import com.labs.pokedex_cmp.domain.util.AuthValidator
+import com.labs.pokedex_cmp.presentation.auth.login.LoginViewModel
+import com.labs.pokedex_cmp.presentation.auth.register.RegisterViewModel
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
@@ -29,6 +32,7 @@ import org.koin.core.module.Module
 import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.factoryOf
 import org.koin.core.module.dsl.singleOf
+import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.KoinAppDeclaration
 import org.koin.dsl.module
 import org.koin.mp.KoinPlatform
@@ -82,6 +86,12 @@ val domainModule = module {
     factoryOf(::GetPokemonDetailUseCase)
 }
 
+val viewModelModule = module {
+    viewModelOf(::AppViewModel)
+    viewModelOf(::LoginViewModel)
+    viewModelOf(::RegisterViewModel)
+}
+
 fun initKoin(config: KoinAppDeclaration? = null) {
     if (KoinPlatform.getKoinOrNull() != null)
         return
@@ -93,7 +103,8 @@ fun initKoin(config: KoinAppDeclaration? = null) {
             networkModule,
             databaseModule,
             dataModule,
-            domainModule
+            domainModule,
+            viewModelModule
         )
     }
 }
