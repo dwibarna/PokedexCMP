@@ -38,6 +38,7 @@ class PokemonServiceImpl(private val httpClient: HttpClient) : PokemonService {
             } catch (_: SerializationException) {
                 AppResult.Error(AppError.Serialization)
             }
+            404 -> AppResult.Error(AppError.NotFound)
             in 500..599 -> AppResult.Error(AppError.ServerError)
             else -> AppResult.Error(AppError.Unknown("HTTP ${response.status.value}"))
         }
@@ -58,6 +59,7 @@ class PokemonServiceImpl(private val httpClient: HttpClient) : PokemonService {
             } catch (_: SerializationException) {
                 AppResult.Error(AppError.Serialization)
             }
+            404 -> AppResult.Error(AppError.NotFound)
             in 500..599 -> AppResult.Error(AppError.ServerError)
             else -> AppResult.Error(AppError.Unknown("HTTP ${response.status.value}"))
         }
