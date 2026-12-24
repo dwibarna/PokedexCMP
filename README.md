@@ -1,31 +1,28 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# PokedexCMP
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+Pokedex application built with Compose Multiplatform targeting Android and iOS, powered by PokeAPI.
+## Features
+- Local registration & login with SHA-256 password hashing
+- Paginated Pokemon list (10 items per page, loads more on scroll)
+- Search Pokemon by name (local cache + remote fallback)
+- Pokemon detail showing artwork, ID, name, and abilities
+- User profile & logout
+- Offline support for previously loaded list and details
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+## Tech Stack
+- **UI**: Compose Multiplatform (Material 3) & Type-safe Navigation
+- **Architecture**: Clean Architecture (Domain, Data, Presentation)
+- **Async**: Kotlin Coroutines & Flow
+- **Network**: Ktor Client
+- **Local Storage**: Room (KMP) & SQLite
+- **DI**: Koin
+- **Image Loading**: Coil 3
 
-### Running the apps
+## Project Structure
+- `shared` — Shared domain, data, DI, and Compose UI (`commonMain`, `androidMain`, `iosMain`)
+- `androidApp` — Android entrypoint
+- `iosApp` — iOS entrypoint
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
-
-- Android app: `./gradlew :androidApp:assembleDebug`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
-
-### Running tests
-
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
-
-- Android tests: `./gradlew :shared:testAndroidHostTest`
-- iOS tests: `./gradlew :shared:iosSimulatorArm64Test`
-
----
-
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+## How to Run
+- **Android**: Open in Android Studio and run `androidApp`, or build via `./gradlew :androidApp:assembleDebug`
+- **iOS**: Open `iosApp/iosApp.xcodeproj` in Xcode and run on a simulator or device
